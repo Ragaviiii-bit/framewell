@@ -190,3 +190,148 @@ document.querySelectorAll(".categoryBtn")
 // DISPLAY PRODUCTS INITIALLY
 
 displayProducts();
+
+/* ===== MEMBER 3: CART FUNCTIONALITY ===== */
+
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartItems = document.getElementById("cartItems");
+const cartSubtotal = document.getElementById("cartSubtotal");
+
+const cartButton = document.getElementById("cartBtn");
+const closeCartButton = document.getElementById("closeCart");
+const checkoutButton = document.getElementById("checkoutBtn");
+
+// Open cart
+if (cartButton) {
+    cartButton.addEventListener("click", () => {
+        cartDrawer.classList.add("active");
+        cartOverlay.classList.add("active");
+        renderCart();
+    });
+}
+
+// Close cart
+function closeCartDrawer() {
+    cartDrawer.classList.remove("active");
+    cartOverlay.classList.remove("active");
+}
+
+closeCartButton.addEventListener("click", closeCartDrawer);
+cartOverlay.addEventListener("click", closeCartDrawer);
+
+
+// Display cart products
+function renderCart() {
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        cartSubtotal.textContent = "$0.00";
+        return;
+    }
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+
+        subtotal += item.price * item.quantity;
+
+        const itemElement = document.createElement("div");
+        itemElement.className = "cart-item";
+
+        itemElement.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+
+            <div class="cart-item-details">
+                <h3>${item.name}</h3>
+
+                <p>$${item.price.toFixed(2)}</p>
+
+                <div class="quantity-controls">
+                    <button data-action="decrease" data-id="${item.id}">−</button>
+
+                    <span>${item.quantity}</span>
+
+                    <button data-action="increase" data-id="${item.id}">+</button>
+                </div>
+
+                <button class="remove-item"
+                    data-action="remove"
+                    data-id="${item.id}">
+                    Remove
+                </button>
+            </div>
+        `;
+
+        cartItems.appendChild(itemElement);
+    });
+
+    cartSubtotal.textContent = "$" + subtotal.toFixed(2);
+}
+
+
+// Quantity and remove buttons
+cartItems.addEventListener("click", function(event) {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const itemId = button.dataset.id;
+    const action = button.dataset.action;
+
+    const item = cart.find(product => String(product.id) === itemId);
+
+    if (!item) return;
+
+    if (action === "increase") {
+        item.quantity++;
+    }
+
+    else if (action === "decrease") {
+        item.quantity--;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(product =>
+                String(product.id) !== itemId
+            );
+        }
+    }
+
+    else if (action === "remove") {
+        cart = cart.filter(product =>
+            String(product.id) !== itemId
+        );
+    }
+
+    renderCart();
+
+    if (window.updateCartCount) {
+        window.updateCartCount();
+    }
+    renderCart();
+});
+
+
+// Checkout
+checkoutButton.addEventListener("click", function() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you! Your order has been placed successfully.");
+
+    cart.length = 0;
+
+    renderCart();
+
+    if (window.updateCartCount) {
+        window.updateCartCount();
+    }
+
+    closeCartDrawer();
+});
