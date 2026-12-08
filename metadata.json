@@ -1,0 +1,6 @@
+{
+  "name": "Framewell",
+  "description": "Museum-quality photo prints, printed on thick matte paper and shipped ready to frame.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
