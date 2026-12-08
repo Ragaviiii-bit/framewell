@@ -1,4 +1,3 @@
-
 // ===== Shared (develop): product list and cart =====
 const products = [
   { id: 1, name: "Misty Pine Forest", price: 32, category: "nature", img: "https://picsum.photos/seed/fw-forest/500/625" },
