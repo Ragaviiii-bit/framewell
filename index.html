@@ -49,12 +49,34 @@
     <a href="#shop" class="btn">Shop the collections</a>
   </section>
 
-  <!-- ===== PRODUCTS (Member 2: feature/products) ===== -->
-  <section class="shop" id="shop">
+  
+<section class="shop" id="shop">
+
     <h2>Best sellers</h2>
-    <!-- TODO (Member 2): category buttons + product cards (image, name, price, Add to cart) -->
+
+    <div class="categories">
+
+        <button class="categoryBtn active" data-category="all">
+            All
+        </button>
+
+        <button class="categoryBtn" data-category="nature">
+            Nature
+        </button>
+
+        <button class="categoryBtn" data-category="city">
+            City
+        </button>
+
+        <button class="categoryBtn" data-category="abstract">
+            Abstract
+        </button>
+
+    </div>
+
     <div id="productGrid"></div>
-  </section>
+
+</section>
 
   <!-- ===== CART (Member 3: feature/cart) ===== -->
   <!-- TODO (Member 3): cart drawer with items, + / − buttons, subtotal and Checkout -->

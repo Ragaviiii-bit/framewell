@@ -89,3 +89,104 @@ updateCartCount();
 // ===== Cart (Member 3) =====
 // TODO: open / close the cart drawer
 // TODO: list cart items with + / − buttons and show the subtotal
+
+/* ===== MEMBER 2: PRODUCT DISPLAY ===== */
+
+const productGrid = document.getElementById("productGrid");
+
+let selectedCategory = "all";
+
+function displayProducts() {
+
+    productGrid.innerHTML = "";
+
+    const filteredProducts = products.filter(product => {
+
+        return selectedCategory === "all" ||
+               product.category === selectedCategory;
+
+    });
+
+    filteredProducts.forEach(product => {
+
+        const card = document.createElement("div");
+
+        card.className = "product-card";
+
+        card.innerHTML = `
+            <img src="${product.img}" alt="${product.name}">
+
+            <div class="product-info">
+
+                <h3>${product.name}</h3>
+
+                <div class="product-rating">
+                    ★ 4.8
+                </div>
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        $${product.price.toFixed(2)}
+                    </span>
+
+                    <button class="add-cart">
+                        Add to cart
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        card.querySelector(".add-cart")
+            .addEventListener("click", () => {
+
+                const existingItem = cart.find(
+                    item => item.id === product.id
+                );
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+
+                if (window.updateCartCount) {
+                    window.updateCartCount();
+                }
+
+            });
+
+        productGrid.appendChild(card);
+
+    });
+
+}
+
+// CATEGORY FILTER
+
+document.querySelectorAll(".categoryBtn")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedCategory = button.dataset.category;
+
+            document.querySelectorAll(".categoryBtn")
+                .forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            displayProducts();
+
+        });
+
+    });
+
+// DISPLAY PRODUCTS INITIALLY
+
+displayProducts();
