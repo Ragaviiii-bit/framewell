@@ -68,9 +68,9 @@
             City
         </button>
 
-        <button class="categoryBtn" data-category="abstract">
+        <but ton class="categoryBtn" data-category="abstract">
             Abstract
-        </button>
+        </but>
 
     </div>
 
@@ -87,5 +87,37 @@
   </footer>
 
   <script src="script.js"></script>
+  <!-- MEMBER 3: SHOPPING CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="closeCart" type="button">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-subtotal">
+            <strong>Subtotal:</strong>
+            <strong id="cartSubtotal">$0.00</strong>
+        </div>
+
+        <button id="checkoutBtn" type="button">
+            Checkout
+        </button>
+    </div>
+</aside>
+
+<!-- MEMBER 3: FOOTER -->
+<footer class="site-footer" id="contact">
+    <h2>Framewell</h2>
+    <p>Beautiful prints for every space.</p>
+    <p>Team Members: Member 1 | Member 2 | Member 3</p>
+    <p>© 2026 Framewell. All rights reserved.</p>
+</footer>
 </body>
 </html>

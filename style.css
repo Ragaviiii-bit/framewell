@@ -245,3 +245,162 @@ x and cart button */
 
 /* ===== Footer (Shared) ===== */
 .footer { background: #1c1917; color: #fff; text-align: center; padding: 20px; }
+/* ===== MEMBER 3: CART DRAWER ===== */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    display: none;
+}
+
+.cart-overlay.active {
+    display: block;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    max-width: 90%;
+    height: 100vh;
+    background: white;
+    z-index: 1001;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+    box-sizing: border-box;
+}
+
+.cart-drawer.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.cart-header h2 {
+    margin: 0;
+}
+
+.cart-header button {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+.cart-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 75px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h3 {
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.cart-item-details p {
+    margin: 5px 0;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.quantity-controls button {
+    width: 27px;
+    height: 27px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+.remove-item {
+    border: none;
+    background: none;
+    color: #c0392b;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.cart-footer {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.cart-subtotal {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+#checkoutBtn {
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#checkoutBtn:hover {
+    background: #444;
+}
+
+/* ===== MEMBER 3: FOOTER ===== */
+
+.site-footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+}
+
+.site-footer h2 {
+    margin-bottom: 10px;
+}
+
+.site-footer p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .cart-drawer {
+        width: 100%;
+        max-width: 100%;
+    }
+}
